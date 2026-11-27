@@ -1410,3 +1410,71 @@ window.addEventListener("scroll", scheduleScrollUpdate, { passive: true });
 window.addEventListener("resize", cacheNavPositions, { passive: true });
 window.addEventListener("load", cacheNavPositions);
 cacheNavPositions();
+
+/* =========================================================
+   ZERO-LAG INTERACTIVE 3D TILT + GLASS SPOTLIGHT ENGINE
+   Runs only on fine-pointer desktop devices when reduced
+   motion is disabled. Caches rect on pointerenter so
+   pointermove never forces layout reflows.
+   ========================================================= */
+(() => {
+  const canHover = window.matchMedia?.("(hover: hover) and (pointer: fine)").matches;
+  const reducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+  if (!canHover || reducedMotion) return;
+
+  const tiltConfigs = [
+    { selector: ".project-card", maxTilt: 1.8 },
+    { selector: ".profile-panel", maxTilt: 1.5 },
+    { selector: ".skillbox > div", maxTilt: 2.0 },
+    { selector: ".dp-card", maxTilt: 3.6 },
+  ];
+
+  tiltConfigs.forEach(({ selector, maxTilt }) => {
+    document.querySelectorAll(selector).forEach((el) => {
+      let rect = null;
+      let rafId = 0;
+      let pendingX = 0;
+      let pendingY = 0;
+
+      const applyTilt = () => {
+        rafId = 0;
+        if (!rect || !rect.width || !rect.height) return;
+
+        const x = pendingX - rect.left;
+        const y = pendingY - rect.top;
+        const nx = Math.max(-1, Math.min(1, (x / rect.width) * 2 - 1));
+        const ny = Math.max(-1, Math.min(1, (y / rect.height) * 2 - 1));
+
+        el.style.setProperty("--rx", `${(-ny * maxTilt).toFixed(2)}deg`);
+        el.style.setProperty("--ry", `${(nx * maxTilt).toFixed(2)}deg`);
+      };
+
+      el.addEventListener("pointerenter", () => {
+        rect = el.getBoundingClientRect();
+      });
+
+      el.addEventListener(
+        "pointermove",
+        (event) => {
+          if (isCurrentlyScrolling) return;
+          pendingX = event.clientX;
+          pendingY = event.clientY;
+          if (!rafId) {
+            rafId = window.requestAnimationFrame(applyTilt);
+          }
+        },
+        { passive: true },
+      );
+
+      el.addEventListener("pointerleave", () => {
+        if (rafId) {
+          window.cancelAnimationFrame(rafId);
+          rafId = 0;
+        }
+        rect = null;
+        el.style.setProperty("--rx", "0deg");
+        el.style.setProperty("--ry", "0deg");
+      });
+    });
+  });
+})();
