@@ -20,7 +20,7 @@ const quickAnswers = {
   "Who are you?":
     "I'm Rajdeep's portfolio AI — a digital representative built around his work, projects, skills and experience. Rajdeep is a Data Science graduate focused on practical machine learning, Agentic AI, Hybrid RAG and LLM products.",
   "Tell me about JobShield.":
-    "JobShield v2.0 is a Multi-Agent LangGraph & Hybrid RAG career copilot built around Web Verify (Tool Use) → Hybrid RAG (BM25 + Cosine RRF) → Match → Grounded Critic. It combines autonomous DuckDuckGo web verification, Reciprocal Rank Fusion retrieval (cutting prompt tokens by up to 60% and improving Precision@2 by +33.4% over pure BM25 at 3.63 ms latency), Pydantic v2 schema enforcement, and a self-reflection grounding critic achieving 1.00/1.00 faithfulness (~$0.00057/run).",
+    "JobShield 3.0 is a Multi-Agent Job Verification & Hybrid-RAG Career Copilot powered by a conditional 5-node LangGraph workflow: Web Verification → Hybrid Retrieval → Evidence Validation → Critic Refinement → Final Report. It features BM25 + TF-IDF RRF retrieval, Pydantic v2 structured outputs, Groq reasoning, and deterministic evaluation.",
   "What are your skills?":
     "Rajdeep works across Python, Agentic AI (LangGraph), Hybrid RAG (BM25 + Cosine RRF), GenAI/LLMs, machine learning, data analytics, SQL and cloud data engineering. His stack includes Groq, LangChain, Pydantic, XGBoost, Streamlit, OR-Tools, Flask, Pandas and Azure/AWS.",
   "What is the tech stack of this portfolio?":
@@ -834,25 +834,29 @@ aiQuestions?.querySelectorAll("button").forEach((button) => {
 const projectData = {
   jobshield: {
     kicker: "01 · AGENTIC AI / HYBRID RAG",
-    title: "JobShield v2.0",
+    title: "JobShield 3.0",
     summary:
-      "Multi-Agent Job Verification & Hybrid-RAG Career Copilot built around Web Verify (Tool Use) → Hybrid RAG (BM25 + Cosine RRF) → Match → Grounded Critic.",
+      "Multi-Agent Job Verification & Hybrid-RAG Career Copilot powered by a conditional 5-node LangGraph workflow: Web Verification → Hybrid Retrieval → Evidence Validation → Critic Refinement → Final Report.",
     problem:
-      "Standard LLM resume matchers hallucinate skills, trust suspicious job listings, and waste context tokens stuffing entire multi-page resumes into a single prompt.",
+      "Traditional LLM-based resume matchers can fabricate candidate skills, overlook suspicious job listings, and waste context by processing entire resumes without targeted retrieval.",
     approach:
-      "Architected a 3-node LangGraph StateGraph: (1) Autonomous Web Verifier agent with live DuckDuckGo tool calling, (2) Hybrid RAG retriever combining BM25 lexical search and TF-IDF Cosine similarity via Reciprocal Rank Fusion (compressing prompt context by up to 60%), and (3) a Self-Reflection Grounding Critic with Pydantic v2 schema enforcement and dynamic Groq model routing.",
+      "Built a conditional LangGraph StateGraph with five stages: (1) Web Verifier for company and job-listing verification using search tools, (2) Hybrid RAG Matcher combining BM25 and TF-IDF cosine similarity through Reciprocal Rank Fusion (RRF), with optional dense retrieval, (3) Evidence Validator to identify unsupported claims and insufficient evidence, (4) Critic Refiner to correct or reject insufficiently grounded outputs, and (5) Final Report generation.\n\nImplemented Pydantic v2 structured outputs, Groq-powered reasoning, retrieval fallbacks, and execution observability with agent-level traces and token usage where available.",
     stack: [
       "Python",
       "LangGraph",
-      "Hybrid RAG (BM25 + RRF)",
+      "Hybrid RAG",
+      "BM25",
+      "TF-IDF",
+      "RRF",
+      "Sentence Transformers",
       "Groq API",
       "Pydantic v2",
-      "DuckDuckGo Tool Use",
+      "DuckDuckGo Search",
       "Streamlit",
     ],
     notes:
-      "Benchmarked via rag_eval.py: Hybrid RRF improved Precision@2 & Recall@2 by +33.4% over pure BM25 (3.63 ms latency), achieving 1.00/1.00 faithfulness (0 hallucinations) at ~$0.00057/run.",
-    live: "https://jobshield-v2.streamlit.app/",
+      "Evaluated retrieval across seven benchmark cases. BM25 + TF-IDF + RRF achieved 0.7143 Precision@2, 1.00 Recall@2, and 1.00 MRR, compared with 0.6429 Precision@2 and 0.9286 Recall@2 for BM25 alone.\n\nThe deterministic evaluation suite also tests unsupported-claim detection, critic correction, evidence handling, conditional routing, and fallback behaviour. These are mocked-pipeline results, not claims of perfect live LLM accuracy.",
+    live: "https://jobshield-live.streamlit.app/",
     github: "https://github.com/rajdeep-senapati/JobShield",
   },
   pipesage: {

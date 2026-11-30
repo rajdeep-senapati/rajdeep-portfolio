@@ -59,17 +59,17 @@
   ],
   "projects": [
     {
-      "name": "JobShield v2.0",
+      "name": "JobShield 3.0",
       "category": "Agentic AI / Hybrid RAG",
       "featured": true,
-      "live_demo": "https://jobshield-v2.streamlit.app/",
+      "live_demo": "https://jobshield-live.streamlit.app/",
       "github": "https://github.com/rajdeep-senapati/JobShield",
-      "summary": "Multi-Agent Job Verification & Hybrid-RAG Career Copilot built around Web Verify (Tool Use) -> Hybrid RAG (BM25 + Cosine RRF) -> Match -> Grounded Critic.",
-      "tech_stack": ["Python", "LangGraph", "Hybrid RAG (BM25 + RRF)", "Groq API", "Pydantic v2", "DuckDuckGo Tool Use", "Streamlit"],
+      "summary": "Multi-Agent Job Verification & Hybrid-RAG Career Copilot powered by a conditional 5-node LangGraph workflow: Web Verification → Hybrid Retrieval → Evidence Validation → Critic Refinement → Final Report.",
+      "tech_stack": ["Python", "LangGraph", "Hybrid RAG", "BM25", "TF-IDF", "RRF", "Sentence Transformers", "Groq API", "Pydantic v2", "DuckDuckGo Search", "Streamlit"],
       "highlights": [
-        "3-node sequential LangGraph StateGraph: Web Verifier agent with DuckDuckGo tool calling, Hybrid RAG Matcher, and Self-Reflection Grounding Critic.",
-        "Hybrid Reciprocal Rank Fusion (BM25 + TF-IDF Cosine) improved Precision@2 and Recall@2 by +33.4% over pure BM25 at 3.63 ms retrieval latency while cutting prompt tokens by up to 60%.",
-        "Achieved 1.00/1.00 faithfulness (0 hallucinations) via automated LLM-as-a-Judge evaluation (rag_eval.py) at ~$0.00057 per run."
+        "Conditional LangGraph StateGraph with five stages: Web Verifier, Hybrid RAG Matcher, Evidence Validator, Critic Refiner, and Final Report generation.",
+        "BM25 + TF-IDF + RRF achieved 0.7143 Precision@2, 1.00 Recall@2, and 1.00 MRR, compared with 0.6429 Precision@2 and 0.9286 Recall@2 for BM25 alone across seven benchmark cases.",
+        "Pydantic v2 structured outputs, Groq-powered reasoning, retrieval fallbacks, and deterministic evaluation suite testing unsupported claims, critic correction, and fallback behaviour."
       ]
     },
     {
