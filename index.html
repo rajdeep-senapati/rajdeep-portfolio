@@ -403,7 +403,7 @@
                   <span></span>
                   <span></span>
 
-                  <b> JOBSHIELD </b>
+                  <b> JOBSHIELD 3.0 </b>
                 </div>
 
                 <div class="mock-score">
@@ -416,6 +416,14 @@
                   <i></i>
                   <i></i>
                   <i></i>
+                </div>
+
+                <div class="mock-pipeline">
+                  <span>VERIFY</span>
+                  <span>RAG</span>
+                  <span>VALIDATE</span>
+                  <span>CRITIC</span>
+                  <span>REPORT</span>
                 </div>
               </div>
             </div>
@@ -525,11 +533,16 @@
                   preserveAspectRatio="none"
                   aria-label="Demand forecast visualization"
                 >
+                  <polygon
+                    class="chart-area"
+                    points="0,190 0,155 55,120 100,135 145,82 190,105 240,50 285,75 335,30 380,48 420,20 455,38 492,16 492,190"
+                  />
                   <polyline
                     points="0,155 55,120 100,135 145,82 190,105 240,50 285,75 335,30 380,48 420,20 455,38"
                   />
 
-                  <polyline class="forecast" points="455,38 500,14" />
+                  <polyline class="forecast" points="455,38 492,16" />
+                  <circle class="forecast-dot" cx="492" cy="16" r="4.5" />
                 </svg>
 
                 <div class="chart-labels">
@@ -572,38 +585,35 @@
               <span>DATA ENG / MEDALLION</span>
             </div>
 
-           <div class="project-visual airwatch-visual">
-              <div class="airwatch-graphic">
-                <div class="airwatch-head">
+            <div class="project-visual airwatch-visual">
+              <div class="airwatch-hud">
+                <div class="airwatch-hud-top">
                   <span class="airwatch-dot"></span>
-                  <b>AQI // BRONZE → SILVER → GOLD</b>
+                  <b>JAMSHEDPUR AQI</b>
                   <em>CI ✓</em>
                 </div>
 
-                <svg viewBox="0 0 500 170" aria-label="Medallion air quality pipeline">
-                  <g class="airwatch-grid">
-                    <line x1="20" y1="45" x2="480" y2="45" />
-                    <line x1="20" y1="90" x2="480" y2="90" />
-                    <line x1="20" y1="135" x2="480" y2="135" />
-                  </g>
+                <div class="airwatch-kpi">
+                  <strong>42</strong>
+                  <small>PM2.5 µg/m³ · GOOD</small>
+                </div>
 
-                  <path
-                    class="airwatch-curve"
-                    d="M55 128 C145 122 185 82 250 86 S355 58 440 42"
-                  />
-                  <path
-                    class="airwatch-pulse"
-                    d="M55 128 C145 122 185 82 250 86 S355 58 440 42"
-                  />
-
-                  <circle class="aw-node" cx="55" cy="128" r="7" />
-                  <circle class="aw-node silver" cx="250" cy="86" r="7" />
-                  <circle class="aw-node gold" cx="440" cy="42" r="8" />
-
-                  <text x="34" y="154">BRONZE</text>
-                  <text x="228" y="68">SILVER</text>
-                  <text x="424" y="26">GOLD</text>
-                </svg>
+                <div class="airwatch-stages">
+                  <div class="aw-stage">
+                    <small>BRONZE</small>
+                    <b>RAW</b>
+                  </div>
+                  <i class="aw-arrow">→</i>
+                  <div class="aw-stage">
+                    <small>SILVER</small>
+                    <b>CLEAN</b>
+                  </div>
+                  <i class="aw-arrow">→</i>
+                  <div class="aw-stage gold">
+                    <small>GOLD</small>
+                    <b>MART</b>
+                  </div>
+                </div>
               </div>
             </div>
 
@@ -641,25 +651,30 @@
             </div>
 
             <div class="project-visual seating-visual">
-              <div class="seating-board">
-                <div class="seat-list">
-                  <i></i>
-                  <i></i>
-                  <i></i>
-                  <i></i>
+              <div class="seating-hud">
+                <div class="seating-hud-top">
+                  <b>HALL A-104 // SOLVER</b>
+                  <span>0 CONFLICTS ✓</span>
                 </div>
 
-                <div class="seat-grid">
-                  <b></b><b></b><b></b><b></b><b></b><b></b>
-                  <b></b><b></b><b></b><b></b><b></b><b></b>
-                  <b></b><b></b><b></b><b></b><b></b><b></b>
-                  <b></b><b></b><b></b><b></b><b></b>
-                </div>
+                <div class="seating-hud-body">
+                  <div class="seating-stats">
+                    <div>
+                      <small>SEATS</small>
+                      <b>48/48</b>
+                    </div>
+                    <div>
+                      <small>INVIGILATORS</small>
+                      <b>04</b>
+                    </div>
+                  </div>
 
-                <div class="seat-grid small-grid">
-                  <b></b><b></b><b></b><b></b>
-                  <b></b><b></b><b></b><b></b>
-                  <b></b><b></b><b></b><b></b>
+                  <div class="seat-matrix">
+                    <b></b><b class="checked"></b><b></b><b></b><b class="checked"></b>
+                    <b></b><b></b><b class="checked"></b><b></b><b></b>
+                    <b class="checked"></b><b></b><b></b><b class="checked"></b><b></b>
+                    <b></b><b class="checked"></b><b></b><b></b><b class="checked"></b>
+                  </div>
                 </div>
               </div>
             </div>
@@ -699,7 +714,7 @@
 
             <div class="project-visual cricket-visual">
               <div class="cricket-art">
-                <div class="cricket-badge">IMPACT INDEX // 45 MATCHES</div>
+                <div class="cricket-badge">T20 WC // 45 MATCHES</div>
 
                 <div class="cricket-bars">
                   <i></i>
@@ -708,10 +723,15 @@
                   <i></i>
                   <i></i>
                   <i></i>
-                  <i></i>
                 </div>
 
-                <div class="cricket-donut"></div>
+                <div class="cricket-side">
+                  <div class="cricket-donut"></div>
+                  <div class="cricket-kpi">
+                    <strong>9,554</strong>
+                    <small>BALLS</small>
+                  </div>
+                </div>
 
                 <b>Win Prob +15%</b>
               </div>
